@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Meta Business Bot</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <img src="/assets/img/favicon.svg" alt="" class="login-logo" width="48" height="48">
+      <h1>Meta Business Bot</h1>
+      <p class="muted">Sign in to the admin dashboard</p>
+      <label class="field">
+        <span class="field-label">Password</span>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required autofocus>
+      </label>
+      <p id="login-error" class="form-error" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+  </div>
+
+  <!-- App shell -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard">
+        <img src="/assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>Business Bot</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#/dashboard" data-route="dashboard"><span class="nav-icon">◧</span>Dashboard</a>
+        <a href="#/rules" data-route="rules"><span class="nav-icon">☰</span>Reply rules</a>
+        <a href="#/playground" data-route="playground"><span class="nav-icon">▷</span>Playground</a>
+        <a href="#/activity" data-route="activity"><span class="nav-icon">↯</span>Activity</a>
+        <a href="#/logs" data-route="logs"><span class="nav-icon">≡</span>Live logs</a>
+        <a href="#/settings" data-route="settings"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="status-pill" class="status-pill"><span class="dot"></span><span class="label">Connecting…</span></div>
+        <button id="logout-btn" class="btn btn-ghost btn-block" type="button">Sign out</button>
+        <div id="version" class="version"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="page-title">Dashboard</h1>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"></dialog>
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

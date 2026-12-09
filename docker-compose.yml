@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    image: meta-business-bot:latest
+    container_name: meta-business-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /app/data
+    ports:
+      - "3000:3000"
+    volumes:
+      - bot-data:/app/data
+
+volumes:
+  bot-data:
